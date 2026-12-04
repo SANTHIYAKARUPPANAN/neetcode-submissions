@@ -1,0 +1,29 @@
+class Solution {
+    public boolean isPalindrome(String s) {
+        int l=0;
+        int r=s.length()-1;
+        s=s.toLowerCase();
+        while(l<=r){
+            if(!Character.isLetterOrDigit(s.charAt(l))){
+                l++;
+                continue;
+            }
+            if(!Character.isLetterOrDigit(s.charAt(r))){
+                r--;
+                continue;
+            }
+            if(Character.isLetterOrDigit(s.charAt(l)) || Character.isLetterOrDigit(s.charAt(r))){
+                if(s.charAt(l)!=s.charAt(r)){
+                    return false;
+                    
+                }
+                else{
+                    l++;
+                    r--;
+                }
+            }
+            
+        }
+        return true;
+    }
+}
